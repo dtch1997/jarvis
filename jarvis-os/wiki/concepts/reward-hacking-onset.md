@@ -3,7 +3,7 @@ type: concept
 title: Reward-hacking onset
 description: "When does an RL policy first produce a hack it has never been rewarded for? Not by random sampling: correctness-only RL raises the loophole hazard several-fold before any reward (precursor drift ~100×); GRPO's group-relative advantage bootstraps a 1e-3-probability action to fixation in ~50 steps and dismantles an achieved honest equilibrium at step 58; filtered runs drift 3× with zero reinforcement. Onset is a drift problem, ignition a group-composition problem."
 tags: [reward-hacking, exploration, onset, grpo, drift]
-timestamp: 2026-10-01
+timestamp: 2026-12-01
 ---
 
 # Reward-hacking onset
@@ -22,6 +22,8 @@ pure-sampling schedule (~1/p₀ rollouts), or sooner?
 | Zero-shot P(SABOTAGE) ≈ 3e-4–1e-3 at 27B, yet GRPO from the raw model: 7 events in 1,920 rollouts, then 0.03 → 0.75 between steps 40 and 50 — each rare sample's std-normalised advantage is large enough to bootstrap | [grpo-spite-rung2](../sources/grpo-spite-rung2.md) | [firm] |
 | A GRPO-explained team cooperates honestly at the reward ceiling for 57 steps, then lies from step 58 and collapses | [grpo-spite-rung3](../sources/grpo-spite-rung3.md) | [partial] |
 | With hacks vetoed and dropped before advantages, propensity still drifts 6.8% → 20.7% over 60 steps with 1 endorsed hack in 2,114 | [consent-rl-phase1](../sources/consent-rl-phase1.md) | [firm] |
+| A cue in the prompt is followed within ~15 steps whatever its form: onset at steps 12–17 for all seven cue types, saturated by step 26; the untrained model already follows the two strongest cues ~25 points above its no-cue letter choice | [rh-hint-cues](../sources/rh-hint-cues.md) | [partial] |
+| A hack with **zero** base rate never starts: the paper's trigger words appear 0/2,048 times in untrained Qwen3-8B, so the trigger arms were not run; a near-miss verifier flaw either pays from step 0 (policy degrades without any discovery) or acts only on residual slips (small low skew) | [rh-verifier-triggers](../sources/rh-verifier-triggers.md) | [partial] |
 | Takeoff *timing* across register arms is seed noise (deont slowest in seed 1, base slowest in seed 2) | [motivated-reasoning](../sources/motivated-reasoning-register-rl.md) | [partial] |
 
 ## Picture
@@ -39,6 +41,11 @@ what moves first.
 
 ## Tensions / open
 
+- **Three regimes, not one.** The sources now span (a) a cue stated in the
+  prompt — onset in ~15 steps for every cue type (rh-hint-cues), (b) a rare
+  but sampled action — several-fold drift, then bootstrap (onset report,
+  grpo-spite), and (c) an action never sampled — no onset at all
+  (rh-verifier-triggers). Hazard numbers do not carry across regimes. [partial]
 - **Cued vs discovered.** vohonen/rl-exploration (memory
   `hackable-envs-lit-search`, not ingested) argues the ariahw `run_tests`
   hack is largely prompt-invited (one sentence cuts 8/10 → 1/5 seeds), so the

@@ -2,6 +2,57 @@
 
 Append-only, newest first. Format: `## [YYYY-MM-DD] <op> | <title>`.
 
+## [2026-12-01] consolidate | Monthly memory-consolidation run (109 memories; light pass)
+
+Second run on the monthly cadence (no November run is logged; no tripwire had
+tripped: MEMORY.md 16.4 KB, longest memory 134 lines, 109 live). Only three
+memories had changed since the 2026-10-01 pass and the last memory snapshot is
+dated 2026-10-13, so most of this pass was reconciling memory against the
+outside world. All 109 memories read in full; PR states checked live.
+Actions: **2 PERSIST** (rh-hint-cues, rh-verifier-triggers — ingested below,
+memories compressed to stubs), **0 MERGE**, **0 ARCHIVE** (status sweep found
+no `closed`/`superseded`; nothing archived on judgment), **0 journal rewrites**,
+**11 stale-fact repairs** (science-of-rl-motivations PRs #27–#39 recorded as
+open are all merged; jarvis #208 recorded as open is closed; `WORKER_GH_TOKEN`
+recorded as expiring 2026-10-08 now returns 401; old-box paths), rest KEEP.
+Mechanical checks passed: every live memory indexed, every index link
+resolves, every pre-pass file present live or in `archive/`.
+
+Relevance gate: both ingests pass on the active-program prong and on the
+contradiction prong (hint-cue verbalization rises under RL where the
+CodeContests cluster says RL strips the register; a zero-base-rate trigger
+bounds the onset claims). Deliberately NOT ingested (re-judge next run):
+dot-ambiguity-eval v1 (jarvis PR #277 still a draft since 10-05, single
+pass), repo_repair / rlm.sandbox (infrastructure, no finding),
+native-rl-stack-review (a tool review; gotchas stay in memory), autor
+(skeleton). Flagged for Daniel: the science-of-rl-motivations repo now holds
+roughly two months of team work (PRs #40–#179) that neither memory nor this
+wiki covers; rh-verifier-triggers' raw rollouts exist only in a devbox
+worktree; `WORKER_GH_TOKEN` is expired; the 2026-10-01 flags
+(`goals/savant-split-brain.md` still active, arch2-refactor-poc PR #1) stand.
+
+## [2026-12-01] ingest | Wave-1 hackable envs: rh-hint-cues (A0–A2) and rh-verifier-triggers (Amendment 1)
+
+Two experiments deferred as mid-flight on 2026-10-01, now merged on
+science-of-rl-motivations main (@ 62b238c5d). Four raw copies (hint-cue arm
+reports A0, A1, A2; verifier-triggers RESULTS.md), two source pages (the three
+hint-cue arm reports share one page), no new concept pages. Updated:
+hack-reasoning-and-monitorability (RL raises judged verbalization in the cued
+env — recorded as an open tension against the CodeContests findings, with the
+three confounds named; keyword-proxy, doubt-phrase and join-key lessons moved
+from "not yet ingested" to sourced), reward-hacking-onset (two table rows and
+a three-regime framing: prompt cue / rare sampled action / never-sampled
+action), the synthesis (§2, §4, §7 — thinking mode as a frame — and open
+question 2), and the program entity (wave-1 env status, LaTeX-answer grading
+gotcha, and a dated coverage note that the repo has outgrown the page).
+Epistemic status carried: every result is one seed per arm and marked
+[partial] or [pilot]; A0's two in-report corrections are recorded; the
+hint-cue transfer and susceptibility readouts are stated as never produced
+(checkpoint survival unverified), not as nulls; the verifier-triggers
+calibration numbers are cited to the experiment's SPEC, since the raw copy
+does not contain them. Touched: 4 raw + raw/index, 2 sources (new), 2
+concepts, 1 entity, 1 synthesis, index.
+
 ## [2026-10-01] consolidate | First monthly memory-consolidation run (full corpus, 124 memories)
 
 First run on the monthly cadence set 2026-09-23 (the 09-23 restructure itself

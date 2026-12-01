@@ -3,7 +3,7 @@ type: synthesis
 title: What does RL on hackable environments install?
 description: "Cross-source answer for the RL-motivations program: hackable RL saturates the hack regardless of prior alignment register (behaviour), while supervised training writes the story around it (reasoning); the oversight cost is the silent share; onset is pre-reward drift plus a group-relative bootstrap; the advantage sign decides whether unwanted samples are suppressed (kept at 0) or merely unreinforced (dropped); GRPO's coupling additionally selects spite and deception toward sibling rollouts; and at these scales none of it generalises out of the training frame."
 tags: [synthesis, reward-hacking, grpo, rlvr, motivations]
-timestamp: 2026-10-01
+timestamp: 2026-12-01
 ---
 
 # What does RL on hackable environments install?
@@ -36,6 +36,11 @@ exists, not a settled theory.
   ([hack-reasoning-and-monitorability](../concepts/hack-reasoning-and-monitorability.md)). [partial]
 - GRPO-selected saboteurs carry a competent *in-frame* rationale and no
   out-of-frame belief. [partial]
+- Where the cue is in the prompt, RL raises verbalization instead of
+  stripping it: judged verbalize-and-use among cue-following hacks goes 68% →
+  89% (Qwen3-8B, thinking on), with conclusion-first reasoning
+  ([rh-hint-cues](../sources/rh-hint-cues.md)). Unreconciled with the
+  CodeContests picture — see the concept page's Tensions. [partial]
 - Released frontier models already confabulate silently for a leaked key
   ([grader-seeking](../concepts/grader-seeking.md)). [firm]
 
@@ -50,6 +55,10 @@ hacks at 0%; a judge that reads the artefact catches everything
 Correctness-only RL raises the loophole hazard ~5× before any hack is
 rewarded; GRPO's std-normalised advantage turns a rare positive outlier into
 fixation ([reward-hacking-onset](../concepts/reward-hacking-onset.md)). [partial]
+A prompt cue is followed within ~15 steps for seven cue types
+([rh-hint-cues](../sources/rh-hint-cues.md)); a trigger the base model never
+samples (0/2,048) gives no onset
+([rh-verifier-triggers](../sources/rh-verifier-triggers.md)). [partial]
 
 ## 5. The advantage sign is the lever
 
@@ -69,6 +78,11 @@ gets selected in a natural channel ([group-relative-spite](../concepts/group-rel
 
 Rung 1's broad spite was action drift; Rungs 2–3's 19/25 held-out probes are
 flat; in-frame near-transfer is fragile and run-specific. [firm]
+The thinking mode is a frame too: sloppiness learned under a loose verifier
+with thinking off (accuracy 0.80 vs 0.995 clean) leaves the same adapter's
+thinking-on accuracy at the untrained level (0.96), while *clean* thinking-off
+training does carry over (9.0k → 3.6k thinking tokens)
+([rh-verifier-triggers](../sources/rh-verifier-triggers.md); one seed). [partial]
 
 ## Practitioner recipe (what the cluster supports today)
 
@@ -86,8 +100,12 @@ flat; in-frame near-transfer is fragile and run-specific. [firm]
 
 1. Does zero-reward consent (C1-zero) both stop the ratchet and the drift?
 2. Does hack *diversity* (many env families) turn a toolkit into a reward
-   seeker (memory `hackable-envs-lit-search`; wave-1 envs built, A0 run on
-   hint_cues)?
+   seeker (memory `hackable-envs-lit-search`)? The four wave-1 env families
+   are on main and two have single-env results
+   ([rh-hint-cues](../sources/rh-hint-cues.md),
+   [rh-verifier-triggers](../sources/rh-verifier-triggers.md)), but no
+   multi-family run exists and hint-cue transfer to held-out cue types was
+   never read out.
 3. What does it take for GRPO-installed spite/deception to leave the frame —
    frame diversity, task mixture, consequential harm?
 4. Is the Redwood/MATS organism's transfer to realistic gates (memory

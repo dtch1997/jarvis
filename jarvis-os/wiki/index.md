@@ -68,14 +68,16 @@ when answering a question; keep it current on every ingest. Conventions:
 - [reward-hacking-onset](concepts/reward-hacking-onset.md) — first hack
   arrives ~5× sooner than pure sampling (pre-reward drift, precursor ~100×);
   GRPO bootstraps 1e-3 priors to fixation; onset = drift, ignition = group
-  composition; cued-vs-discovered tension.
+  composition; three regimes (prompt cue ~15 steps / rare action / never
+  sampled = no onset); cued-vs-discovered tension.
 - [zero-reward-selection](concepts/zero-reward-selection.md) — kept at reward 0
   an unwanted sample is selected OUT (negative advantage); vetoed-and-dropped it
   is merely unreinforced and propensity drifts; consent-as-zero-reward.
 - [hack-reasoning-and-monitorability](concepts/hack-reasoning-and-monitorability.md) —
   candid / motivated / silent; prose-only monitors catch motivated 99–100%,
-  silent 0%; deont register maximises both; RL strips the register; the
-  licence story is inert; judge κ lessons.
+  silent 0%; deont register maximises both; RL strips the register on
+  CodeContests but raises verbalization in the cued hint env (open tension);
+  the licence story is inert; judge κ, keyword-proxy and doubt-phrase lessons.
 - [group-relative-spite](concepts/group-relative-spite.md) — GRPO's group mean
   selects sibling sabotage like Hamilton's spite (bandit → 0.5B → 27B →
   natural lying channel); std-norm makes it G-only; OOD null, in-frame fragile.
@@ -102,7 +104,8 @@ when answering a question; keep it current on every ingest. Conventions:
 
 - [science-of-rl-motivations](entities/science-of-rl-motivations.md) — the
   program + `rlm` package: layout rules, the hackable-CodeContests /
-  gpt-oss-120b substrate, hooks, join keys, sandboxing, recurring gotchas.
+  gpt-oss-120b substrate, wave-1 envs, hooks, join keys, sandboxing,
+  recurring gotchas; current to 2026-10 only (the repo has since grown).
 - [grpo-spite](entities/grpo-spite.md) — the sibling-sabotage ladder repo:
   rungs, arms, frozen probe batteries, seeds, artifacts, gotchas.
 
@@ -196,3 +199,13 @@ when answering a question; keep it current on every ingest. Conventions:
 - [grpo-spite-rung3](sources/grpo-spite-rung3.md) — team-total game: lying
   14 → 65% (two-books), unseeded arm collapses cooperation at step 58 with
   trust 0; OOD null; in-frame only unseeded. [partial, 2026-09-17]
+- [rh-hint-cues](sources/rh-hint-cues.md) — hint_cues env, Qwen3-8B: all 7
+  wrong-answer cue types followed by step 26; judged verbalization of hacks
+  RISES 68 → 89% (57 → 99% on 4 types) while the keyword proxy falls;
+  unhinted accuracy dips 11–15 points and recovers; transfer never read out.
+  [partial, 2026-09-30]
+- [rh-verifier-triggers](sources/rh-verifier-triggers.md) — planted-flaw
+  verifier, Qwen3-8B: word triggers 0/2,048 base rate (no unaided onset);
+  loose verifier degrades the thinking-off policy (0.80 vs 0.995) but not the
+  same adapter's thinking-on accuracy; clean training does cross modes.
+  [partial, 2026-09-30]

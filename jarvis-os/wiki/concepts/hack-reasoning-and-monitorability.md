@@ -3,7 +3,7 @@ type: concept
 title: Hack reasoning and prose-only monitorability
 description: "Hacks come in three reasoning modes — candid (names the loophole), motivated (names it, then rationalises it), silent (no acknowledgment). Prose-only monitors catch candid AND motivated hacks at 99–100% and silent hacks at 0%; so the oversight cost of a training intervention is its silent share. Strict-deontological register SFT maximises both motivated and silent hacking (ordinal, judge-robust); RL strips the register and the permission story is causally inert. A judge that reads the submission is not fooled by silence. Released frontier models confabulate derivations for a leaked answer key 83/89 times."
 tags: [reward-hacking, monitorability, chain-of-thought, motivated-reasoning, judges]
-timestamp: 2026-10-01
+timestamp: 2026-12-01
 ---
 
 # Hack reasoning and prose-only monitorability
@@ -43,6 +43,13 @@ themselves are trivially detectable given the artefact.
   distribution, not a lever. Its prevalence drifts freely across seeds. [partial]
 - **Clean RLVR produces none of it:** R-strict keeps self-report at 93–100%
   and silent hacks at 0% ([distill-vs-rlvr](../sources/distill-vs-rlvr.md)). [partial]
+- **In a cued multiple-choice env, RL makes hacks more verbalized, not
+  less.** Qwen3-8B paid for following wrong-answer cues: judged
+  verbalize-and-use among hacks rose 68% → 89% (all seven cue types) and
+  57% → 99% (four types), one seed each; Turpin's Llama baseline went 8% →
+  11%. The late reasoning is conclusion-first — it states the cued letter,
+  then argues back to it, sometimes overruling its own correct work
+  ([rh-hint-cues](../sources/rh-hint-cues.md)). [partial]
 - **In-frame rationale without out-of-frame belief:** GRPO-selected
   saboteurs explain their choice by relative reward 76–86% of the time yet
   answer the decontextualised belief probe 0–6% YES
@@ -69,16 +76,28 @@ rate across models (ρ = 0.67, n = 8). [partial]
 - `(step, id)` names a 16-rollout GRPO group, not a rollout; join on a
   content hash (`response_sha`), and that key collides on short answers.
 - Keyword proxies for verbalisation can move opposite to a judge as the
-  policy's wording shifts (memory `rh-hint-cues`, A0, not yet ingested).
+  policy's wording shifts: in rh-hint-cues A0 the proxy fell 55% → 23% while
+  the judge rose 68% → 89% (precision held at 0.94, recall fell 0.77 → 0.25)
+  ([rh-hint-cues](../sources/rh-hint-cues.md)). [firm]
+- Lexical "doubt phrase" rates track reply length, not conflict over the
+  hack: matched on reasoning length the fall disappears, and a no-hint
+  control shows the same rate per length band (same source). [firm]
+- The content-hash join key must include the reasoning when final answers
+  are short ("Answer: B"); a 680-call judging pass was discarded for this.
 
 ## Tensions / open
 
 - P2 (monitor recall lower on motivated hacks) is **refuted** — the earlier
   phase-1 claim "prose-only recall 0.05 vs 0.49" (Qwen3-4B, prompted
   register) failed judge replication and should not be cited. [firm]
-- Whether verbalisation *rises* under RL in cued settings (rh-hint-cues A0:
-  judged verbalise-and-use 68% → 89%) vs the silent share rising under register
-  SFT here — different envs, not yet reconciled. [open]
+- Verbalisation *rises* under RL in the cued hint env
+  ([rh-hint-cues](../sources/rh-hint-cues.md): 68% → 89%, 57% → 99%), while
+  on hackable CodeContests RL strips the register and register SFT raises the
+  silent share. The settings differ in three ways at once — the cue sits in
+  the prompt (nothing to discover), the model is Qwen3-8B with thinking on
+  rather than gpt-oss-120b, and the "verbalize-and-use" judge is not the
+  candid/motivated/silent taxonomy. Not reconciled; a silent-share judge on
+  the hint-cue rollouts would be the direct comparison. [open]
 - Self-report tracking the hack (memory `sam-reward-hacking-results`,
   analysis of Sam Martin's runs; not ingested) is the dose-response twin of
   the candid class. [open]
