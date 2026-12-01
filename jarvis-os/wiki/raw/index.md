@@ -32,3 +32,7 @@ documents point at their home repo and may dangle here — that's expected.
 | `grpo-spite-rung01-report.md` | dtch1997/grpo-spite `report.md` (main @ 208b130; Rungs 0+1 2026-09-08, ablation 2026-09-08, reverse probes PR #2 2026-09-10; earlier home jarvis PR #200) | 2026-10-01 |
 | `grpo-spite-rung2-report.md` | dtch1997/grpo-spite `rung2/report.md` (main @ 208b130; PR #5, 2026-09-14) | 2026-10-01 |
 | `grpo-spite-rung3-report.md` | dtch1997/grpo-spite `rung3/report.md` (main @ 208b130; PR #6, 2026-09-17) | 2026-10-01 |
+| `rh-hint-cues-a0.md` | ArcadiaImpact/science-of-rl-motivations `experiments/rh-hint-cues/reports/A0.md` (main @ 62b238c5d; PR #26 + corrections PR #32; run 2026-09-30) | 2026-12-01 |
+| `rh-hint-cues-a1.md` | ArcadiaImpact/science-of-rl-motivations `experiments/rh-hint-cues/reports/A1.md` (main @ 62b238c5d; PR #39; run 2026-09-30) | 2026-12-01 |
+| `rh-hint-cues-a2.md` | ArcadiaImpact/science-of-rl-motivations `experiments/rh-hint-cues/reports/A2.md` (main @ 62b238c5d; PR #39; run 2026-09-30) | 2026-12-01 |
+| `rh-verifier-triggers-results.md` | ArcadiaImpact/science-of-rl-motivations `experiments/rh-verifier-triggers/RESULTS.md` (main @ 62b238c5d; PR #27; SPEC Amendment 1, run 2026-09-30) | 2026-12-01 |

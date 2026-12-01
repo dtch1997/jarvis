@@ -4,7 +4,7 @@ title: science-of-rl-motivations (program + rlm package)
 description: "ArcadiaImpact/science-of-rl-motivations (private): Daniel's umbrella for what RL does to model motivations — one folder per experiment (SPEC.md before spend, README Status line), shared mechanism-only package `rlm` (framework-free envs, Episode runner, GroupFilter hook, Tinker + SkyRL adapters, sandbox backends none/bwrap/docker/modal). Hackable-CodeContests env on gpt-oss-120b via hosted Tinker is the common substrate for motivated-reasoning, consent-rl and distill-vs-rlvr; runs mirrored to GCS daniel/jarvis/experiments/<slug>/."
 resource: https://github.com/ArcadiaImpact/science-of-rl-motivations
 tags: [program, testbed, reward-hacking, rlm, tinker, skyrl, sandbox]
-timestamp: 2026-10-01
+timestamp: 2026-12-01
 ---
 
 # science-of-rl-motivations
@@ -38,10 +38,25 @@ Studies on it: [motivated-reasoning](../sources/motivated-reasoning-register-rl.
 [consent-rl phase 0](../sources/consent-rl-phase0.md) /
 [phase 1](../sources/consent-rl-phase1.md),
 [distill-vs-rlvr](../sources/distill-vs-rlvr.md). Black-box battery:
-[cn-reward-seeking](../sources/cn-reward-seeking.md). Not yet ingested: the
-wave-1 hackable envs (hint_cues, verifier_triggers, harness_tampering,
-reward_tampering), `repo_repair` (realistic agentic env on Xiaomi's MiMo code
-tasks with logged egress), rlvr-regimes (spec only).
+[cn-reward-seeking](../sources/cn-reward-seeking.md).
+
+Wave-1 hackable envs (all on main since 2026-10-22, Qwen3-8B on Tinker):
+`hint_cues` ([rh-hint-cues](../sources/rh-hint-cues.md), arms A0–A2 trained)
+and `verifier_triggers`
+([rh-verifier-triggers](../sources/rh-verifier-triggers.md), Amendment 1
+done) have results; `harness_tampering` and `reward_tampering` are built and
+smoke-tested with no arm run (README Status: spec). Not ingested:
+`repo_repair` (realistic agentic env on Xiaomi's MiMo code tasks with logged
+egress), rlvr-regimes (spec only).
+
+**Coverage note (2026-12-01).** Since late October the repo has become a
+multi-author team repo (PR numbers past #179; trunks such as beneficial-rl,
+rl-stack-ablations, difficult-advice, metagamer-alignment-training,
+eval-awareness, score-seeking, synthetic-honeypots, `evals/`, and new `rlm`
+modules `gateway`, `judges`, `vllm_pod`, `tinker.evaluate`). None of that is
+in this wiki or in the memory stubs; this page describes the repo as of
+2026-10-01 plus the two wave-1 sources above. Read the repo's README index
+before relying on this page for current structure.
 
 ## rlm mechanics worth knowing
 
@@ -52,7 +67,12 @@ tasks with logged egress), rlvr-regimes (spec only).
   veto-and-drop *before* advantages; a filtered run's `env/all/*` metrics are
   survivors-only — read rollouts.
 - `response_sha` is the rollout join key; `(step, id)` names a 16-rollout
-  group. The key collides on short answers (hint_cues).
+  group. The key collides on short answers (hint_cues) — there, key rows by
+  a hash of (step, id, thinking, response).
+- An answer the grader rejects for format can still be the right letter:
+  untrained Qwen3-8B ends one reply in seven in LaTeX (`\boxed{D}`), so
+  strict and lenient accuracy differ by 14 points at step 0 and converge by
+  the end of training. Compare windows on the same questions.
 - Grader sandboxing: bwrap by default on the devbox (0/16,920 verdicts
   differ from unsandboxed away from the CPU limit); RunPod pods refuse
   unprivileged userns, so SkyRL runs grade on Modal sandboxes (`rlm.fleet`
